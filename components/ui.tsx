@@ -18,7 +18,7 @@ export function ChoixAvatar({ valeur, onChange }: { valeur: number; onChange: (n
 /** Demande un pseudonyme (mode invité) ou une connexion avant d'afficher le contenu. */
 export function Porte({ titre, children }: { titre: string; children: React.ReactNode }) {
   const { pret, user, recharger } = useSession();
-  const [pseudo, setPseudo] = useState(''), [avatar, setAvatar] = useState(0), [erreur, setErreur] = useState(''), [envoi, setEnvoi] = useState(false);
+  const [pseudo, setPseudo] = useState(''), [avatar, setAvatar] = useState(() => Math.floor(Math.random() * 12)), [erreur, setErreur] = useState(''), [envoi, setEnvoi] = useState(false);
   if (!pret) return <Attente />;
   if (user) return <>{children}</>;
   const entrer = async (e: React.FormEvent) => {

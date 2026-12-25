@@ -4,7 +4,7 @@ import { msg, rpc, sb } from '@/lib/api';
 import type { Etat } from '@/lib/types';
 /**
  * État de la salle. Le serveur décide de tout : cette fonction ne fait que relire son état,
- * dès que Realtime signale un changement, à la fin de chaque phase, et régulièrement en secours (toutes les 0,7 s si Realtime ne répond pas, sinon toutes les 3 s).
+ * dès que Realtime signale un changement, à la fin de chaque phase, et régulièrement en secours (toutes les 0,7 s si Realtime ne répond pas, sinon toutes les 1,4 s).
  */
 export function useSalle(room: string | null) {
   const [etat, setEtat] = useState<Etat | null>(null), [horsLigne, setHorsLigne] = useState(false), [erreur, setErreur] = useState('');
@@ -24,7 +24,7 @@ export function useSalle(room: string | null) {
   useEffect(() => {
     if (!room) return;
     void lire(); let direct = false, dernier = 0;
-    const t = setInterval(() => { if (Date.now() - dernier >= (direct ? 3000 : 650)) { dernier = Date.now(); void lire(); } }, 700), retour = () => { if (!document.hidden) void lire(); };
+    const t = setInterval(() => { if (Date.now() - dernier >= (direct ? 1200 : 650)) { dernier = Date.now(); void lire(); } }, 700), retour = () => { if (!document.hidden) void lire(); };
     document.addEventListener('visibilitychange', retour); window.addEventListener('online', lire);
     const canal = sb().channel(`salle-${room}`).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'game_rooms', filter: `id=eq.${room}` }, () => void lire()).subscribe(s => { direct = s === 'SUBSCRIBED'; });
     return () => { clearInterval(t); document.removeEventListener('visibilitychange', retour); window.removeEventListener('online', lire); void sb().removeChannel(canal); };
