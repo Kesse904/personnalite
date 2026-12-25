@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+:root{--fond:#eef1fb;--fond2:#dfe5fa;--carte:#ffffffd9;--bord:#1b255a24;--texte:#131a42;--doux:#4b5586;--accent:#6334d8;--elec:#1c5cf0;--plein:#5a2fd0;--champ:#fff;--mal:#b3203f;--bien:#0b7a55;color-scheme:light}
+[data-theme=dark]{--fond:#0a0f2c;--fond2:#141b4b;--carte:#1a2256b8;--bord:#a9b6ff2e;--texte:#f3f5ff;--doux:#b3bdec;--accent:#b79bff;--elec:#6ea3ff;--plein:#6a3df0;--champ:#0e1438;--mal:#ff9aae;--bien:#6fe0b5;color-scheme:dark}
+@theme inline{--color-fond:var(--fond);--color-carte:var(--carte);--color-bord:var(--bord);--color-texte:var(--texte);--color-doux:var(--doux);--color-accent:var(--accent);--color-elec:var(--elec);--color-mal:var(--mal);--color-bien:var(--bien);--font-sans:'Figtree Variable',system-ui,sans-serif;--font-titre:'Bricolage Grotesque Variable','Figtree Variable',sans-serif}
+html{background:var(--fond)}
+body{min-height:100dvh;color:var(--texte);font-family:var(--font-sans);font-size:17px;line-height:1.55;background:radial-gradient(90rem 50rem at 85% -10%,var(--fond2),transparent) no-repeat}
+h1,h2,h3{font-family:var(--font-titre);line-height:1.12;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:750}h2{font-size:1.45rem;font-weight:700}h3{font-size:1.1rem;font-weight:650}
+:focus-visible{outline:3px solid var(--elec);outline-offset:3px}
+[tabindex='-1']:focus-visible{outline:none}
+@layer components{
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:20px;padding:1.25rem;backdrop-filter:blur(14px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.6rem 1.25rem;border-radius:14px;font-weight:650;border:1px solid var(--bord);background:var(--carte);cursor:pointer;transition:transform .15s,border-color .15s;text-align:center}
+.btn:hover{border-color:var(--elec)}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-plein{background:linear-gradient(100deg,var(--plein),#2456e6);color:#fff;border-color:transparent}
+.champ{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--bord);background:var(--champ);padding:.55rem .85rem;font-size:16px}
+.choix{display:block;width:100%;text-align:left;min-height:54px;padding:.8rem 1.1rem;border-radius:14px;border:1.5px solid var(--bord);background:var(--champ);cursor:pointer;font-weight:550}
+.choix:hover:not(:disabled){border-color:var(--elec)}.choix[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}.choix:disabled{cursor:default}
+.lien{color:var(--elec);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+}
+@keyframes tourne{to{transform:rotate(360deg)}}.tourne{animation:tourne 140s linear infinite;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
