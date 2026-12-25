@@ -22,6 +22,7 @@ async function traiter(req, chemin, params, corps) {
     if (corps.email && String(corps.password ?? '').length < 8) throw new Refus(422, 'Mot de passe trop court (8 caractères minimum).');
     if (corps.email && await user('email = $1', corps.email)) throw new Refus(422, 'User already registered');
     const { rows } = await db.query('insert into auth.users (email, encrypted_password, is_anonymous, raw_user_meta_data) values ($1,$2,$3,$4) returning *', [corps.email ?? null, corps.email ? hacher(corps.password) : null, !corps.email, corps.data ?? {}]);
+    if (corps.email && corps.email === process.env.ADMIN_LOCAL) await db.query("update profiles set role = 'admin' where id = $1", [rows[0].id]);
     return session(rows[0]);
   }
   if (chemin === '/auth/v1/token') {

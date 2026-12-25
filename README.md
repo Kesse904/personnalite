@@ -16,7 +16,7 @@ Pour jouer à plusieurs sur le même ordinateur, ouvrir une fenêtre privée par
 ## Mettre en ligne
 
 1. **Supabase** : créer un projet sur supabase.com.
-2. **Base** : dans *SQL Editor*, exécuter dans l'ordre les trois fichiers de `database/migrations/`. Autre possibilité : `DATABASE_URL="…" npm run migrer`, avec l'adresse *Session pooler* du bouton *Connect*.
+2. **Base** : dans *SQL Editor*, exécuter dans l'ordre tous les fichiers de `database/migrations/`. Autre possibilité : `DATABASE_URL="…" npm run migrer`, avec l'adresse *Session pooler* du bouton *Connect*.
 3. **Mode invité** : dans *Authentication > Sign In / Providers*, activer *Allow anonymous sign-ins*.
 4. **Adresses** : dans *Authentication > URL Configuration*, mettre l'adresse du site dans *Site URL*, et `https://votre-site/compte` dans *Redirect URLs*.
 5. **Vercel** : importer le dépôt GitHub, ajouter `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` (*Project Settings > API*), déployer.
@@ -24,6 +24,12 @@ Pour jouer à plusieurs sur le même ordinateur, ouvrir une fenêtre privée par
 Ne mettez jamais la clé `service_role` ni `DATABASE_URL` dans Vercel : l'application n'en a pas besoin.
 Pour envoyer des e-mails à de vrais utilisateurs, configurez votre propre SMTP dans Supabase : l'envoi fourni d'office est très limité.
 Pour freiner les faux comptes invités, activez aussi le CAPTCHA de Supabase quand le site sera connu (cela demande un petit ajout dans `components/ui.tsx`).
+
+## Devenir administrateur
+
+Créer un compte avec un e-mail sur le site, puis exécuter dans *SQL Editor* :
+`update profiles set role = 'admin' where id = (select id from auth.users where email = 'vous@exemple.com');`
+L'administrateur peut ensuite en nommer d'autres depuis la page `/admin`. En local : `ADMIN_LOCAL=vous@exemple.com npm run local`, puis s'inscrire avec cet e-mail.
 
 ## Organisation
 
@@ -41,4 +47,4 @@ Pour freiner les faux comptes invités, activez aussi le CAPTCHA de Supabase qua
 
 ## Pas encore fait
 
-Assistant IA, rapports PDF, espace administrateur, anglais, favoris, invitations internes et demandes de comparaison, tests à thème (leadership, communication, créativité…), duel à deux sens et quiz collectif avec podium.
+Assistant IA, rapports PDF, anglais, favoris, invitations internes et demandes de comparaison, tests à thème (leadership, communication, créativité…), duel à deux sens et quiz collectif avec podium.
